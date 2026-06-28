@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Narayanam — Build Your Menu</title>
+<meta name="description" content="Purohit's Narayanam Foods & Catering — Build your own event menu and get an instant quotation.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#f5f0ea;min-height:100vh}
+.app{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;position:relative}
+/* HEADER */
+.hdr{background:#5C0A14;padding:16px;text-align:center}
+.hdr-logo{width:64px;height:64px;border-radius:50%;background:#C9A84C;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;color:#5C0A14;margin:0 auto 8px;letter-spacing:1px}
+.hdr h1{font-size:22px;letter-spacing:2px;color:#C9A84C;margin-bottom:2px}
+.hdr p{font-size:12px;color:#e8c87a;font-family:sans-serif}
+.prog{background:#3a0710;height:4px}
+.prog-fill{background:#C9A84C;height:4px;transition:width .4s ease}
+/* TABS */
+.tabs{display:none;background:#fff;border-bottom:1px solid #e0d5c5;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.tab{display:inline-block;padding:11px 14px;font-size:12px;color:#888;cursor:pointer;font-family:sans-serif;border-bottom:3px solid transparent;font-weight:500}
+.tab.on{color:#5C0A14;border-bottom-color:#C9A84C}
+/* STEPS */
+.step{display:none}
+.step.on{display:block}
+.content{padding:16px;padding-bottom:100px}
+/* FORM */
+.ttl{font-size:17px;font-weight:bold;color:#5C0A14;margin-bottom:4px}
+.sub{font-size:13px;color:#888;font-family:sans-serif;margin-bottom:16px}
+.fmg{margin-bottom:14px}
+.fmg label{font-size:12px;color:#555;display:block;margin-bottom:4px;font-family:sans-serif;font-weight:500}
+.fmg input,.fmg select{width:100%;padding:11px 13px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;color:#222;font-family:Georgia,serif;-webkit-appearance:none}
+.fmg input:focus,.fmg select:focus{outline:none;border-color:#C9A84C}
+/* CARDS */
+.card{background:#fff;border:1px solid #e8e0d0;border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.card-hd{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:#faf7f2;border-bottom:1px solid transparent}
+.card.open .card-hd{border-bottom-color:#e8e0d0}
+.card-hd h3{font-size:13px;font-weight:bold;color:#5C0A14;line-height:1.3}
+.card-hd .arr{color:#C9A84C;font-size:18px;transition:transform .2s;flex-shrink:0;margin-left:8px}
+.card.open .arr{transform:rotate(90deg)}
+.card-bd{padding:12px 14px;display:none}
+.card.open .card-bd{display:block}
+/* ROWS */
+.row{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid #f0ebe0}
+.row:last-child{border-bottom:none}
+.ri{flex:1;min-width:0;padding-right:8px}
+.rn{font-size:13px;font-weight:bold;color:#222;line-height:1.3}
+.rd{font-size:11px;color:#888;font-family:sans-serif;margin-top:2px;line-height:1.4}
+.rp{font-size:11px;color:#C9A84C;font-family:sans-serif;font-weight:bold;white-space:nowrap;flex-shrink:0;margin:0 8px}
+/* TOGGLE */
+.tog{width:42px;height:24px;border-radius:12px;background:#ddd;border:none;cursor:pointer;position:relative;flex-shrink:0;transition:background .2s}
+.tog.on{background:#5C0A14}
+.tog::after{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,0.3)}
+.tog.on::after{left:20px}
+/* QTY */
+.qc{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.qb{width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#f5f0ea;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:#333;font-family:sans-serif;line-height:1}
+.qb:active{background:#e0d5c5}
+.qv{font-size:13px;font-weight:bold;min-width:20px;text-align:center;color:#222;font-family:sans-serif}
+/* CHIPS */
+.chip{display:inline-block;padding:2px 7px;background:#fdf3e7;color:#5C0A14;border-radius:10px;font-size:10px;font-family:sans-serif;margin-left:5px;border:1px solid #C9A84C;font-weight:normal}
+.note-box{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:10px 12px;font-size:12px;color:#795548;font-family:sans-serif;margin-bottom:12px;line-height:1.5}
+/* REGIONAL PKG */
+.pkg-card{background:#fff;border:1px solid #e8e0d0;border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.pkg-hd{padding:13px 14px;background:#faf7f2;display:flex;align-items:center;gap:10px;border-bottom:1px solid transparent}
+.pkg-hd.open{border-bottom-color:#e8e0d0}
+.pkg-hd h3{font-size:13px;font-weight:bold;color:#5C0A14;flex:1;line-height:1.3}
+.pkg-body{padding:12px 14px}
+.sub-section{margin-bottom:14px}
+.sub-label{font-size:11px;font-weight:bold;color:#5C0A14;font-family:sans-serif;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+.req-badge{font-size:10px;background:#fee8e8;color:#c00;border:1px solid #ffcdd2;border-radius:6px;padding:1px 6px;font-family:sans-serif;font-weight:normal;text-transform:none;letter-spacing:0}
+.sel-count{font-size:10px;color:#888;font-family:sans-serif;font-weight:normal;text-transform:none;letter-spacing:0}
+.qi-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f5f0ea}
+.qi-row:last-child{border-bottom:none}
+.qi-name{font-size:13px;color:#333;flex:1;padding-right:10px;line-height:1.3}
+.qi-desc{font-size:11px;color:#888;font-family:sans-serif;margin-top:1px}
+input[type=radio],input[type=checkbox]{width:18px;height:18px;cursor:pointer;accent-color:#5C0A14;flex-shrink:0}
+/* TOTAL BAR */
+.tbar{position:sticky;bottom:0;background:#5C0A14;padding:12px 16px;display:none;align-items:center;justify-content:space-between;box-shadow:0 -2px 10px rgba(0,0,0,0.2)}
+.tbar-l .tl{font-size:11px;color:#e8c87a;font-family:sans-serif}
+.tbar-l .tp{font-size:11px;color:#e8c87a;font-family:sans-serif;margin-top:1px}
+.ta{font-size:19px;font-weight:bold;color:#C9A84C}
+.vqb{background:#C9A84C;color:#5C0A14;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-family:Georgia,serif;cursor:pointer;margin-top:3px;font-weight:bold}
+/* BUTTONS */
+.btn1{width:100%;padding:13px;background:#5C0A14;color:#C9A84C;border:none;border-radius:8px;font-size:15px;font-family:Georgia,serif;cursor:pointer;margin-top:12px;letter-spacing:.5px;font-weight:bold}
+.btn1:active{opacity:.9}
+.btn2{width:100%;padding:12px;background:transparent;color:#5C0A14;border:1.5px solid #5C0A14;border-radius:8px;font-size:14px;font-family:Georgia,serif;cursor:pointer;margin-top:8px}
+.wabtn{width:100%;padding:12px;background:#25D366;color:#fff;border:none;border-radius:8px;font-size:14px;font-family:sans-serif;cursor:pointer;margin-top:8px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:8px}
+/* QUOTE */
+.qs-section{margin-bottom:12px}
+.qs-label{font-size:10px;color:#888;font-family:sans-serif;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid #e8e0d0;display:flex;justify-content:space-between;align-items:center}
+.qs-label span{color:#5C0A14;font-weight:bold;font-size:12px}
+.qi2{display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;border-bottom:1px solid #f5f0ea}
+.qi2:last-child{border-bottom:none}
+.qi2n{font-size:13px;color:#222;flex:1;padding-right:8px;line-height:1.3}
+.qi2d{font-size:10px;color:#888;font-family:sans-serif;margin-top:2px}
+.qi2a{font-size:13px;color:#5C0A14;font-family:sans-serif;font-weight:bold;white-space:nowrap}
+.gtot{background:#5C0A14;border-radius:8px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.gtl{font-size:12px;color:#e8c87a;font-family:sans-serif}
+.gtp{font-size:11px;color:#e8c87a;font-family:sans-serif;margin-top:2px}
+.gt-a{font-size:22px;color:#C9A84C;font-weight:bold;font-family:sans-serif}
+.gst-row{background:#faf7f2;border:1px solid #e8e0d0;border-radius:8px;padding:10px 13px;display:flex;justify-content:space-between;margin-top:6px}
+/* SUCCESS */
+.suc-icon{width:72px;height:72px;border-radius:50%;background:#C9A84C;display:flex;align-items:center;justify-content:center;font-size:32px;margin:24px auto 14px;color:#5C0A14;font-weight:bold}
+.ref-box{background:#faf7f2;border-radius:12px;border:1px solid #e8e0d0;padding:14px;text-align:left;margin:16px 0}
+/* EMPTY */
+.empty-sel{font-size:13px;color:#888;font-family:sans-serif;text-align:center;padding:16px 0;font-style:italic}
+/* DIVIDER */
+.gold-line{height:1px;background:linear-gradient(to right,transparent,#C9A84C,transparent);margin:16px 0}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-logo">N</div>
+  <h1>NARAYANAM</h1>
+  <p>Purohit's Foods & Catering · Build Your Own Menu</p>
+</div>
+<div class="prog"><div class="prog-fill" id="pf" style="width:12%"></div></div>
+
+<!-- TABS -->
+<div class="tabs" id="tabbar"></div>
+
+<!-- STEP 0: EVENT DETAILS -->
+<div id="s0" class="step on">
+  <div class="content">
+    <div class="ttl">Welcome to Narayanam</div>
+    <div class="sub">Tell us about your event to get started</div>
+    <div class="fmg"><label>Your name *</label><input id="f_name" type="text" placeholder="e.g. Rahul Sharma"></div>
+    <div class="fmg"><label>Mobile number *</label><input id="f_mobile" type="tel" placeholder="e.g. 9876543210"></div>
+    <div class="fmg"><label>Event date</label><input id="f_date" type="date"></div>
+    <div class="fmg"><label>Number of guests *</label><input id="f_guests" type="number" value="500" min="50" placeholder="Minimum 500"></div>
+    <div class="fmg"><label>Event type</label>
+      <select id="f_type">
+        <option>Wedding Reception</option>
+        <option>Engagement Ceremony</option>
+        <option>Birthday Celebration</option>
+        <option>Anniversary Celebration</option>
+        <option>Corporate Event</option>
+        <option>Other Celebration</option>
+      </select>
+    </div>
+    <div class="fmg"><label>Event location</label>
+      <select id="f_loc">
+        <option value="0">Jamshedpur (standard pricing)</option>
+        <option value="1">Outstation (2× pricing applies)</option>
+      </select>
+    </div>
+    <div class="gold-line"></div>
+    <p style="font-size:11px;color:#888;font-family:sans-serif;text-align:center;margin-bottom:8px">100% Vegetarian · Minimum 500 guests · All prices exclusive of GST @ 5%</p>
+    <button class="btn1" onclick="startApp()">Build My Menu →</button>
+  </div>
+</div>
+
+<!-- STEP 1: MENU BUILDER -->
+<div id="s1" class="step"></div>
+
+<!-- STEP 2: QUOTATION -->
+<div id="s2" class="step"></div>
+
+<!-- STEP 3: SUCCESS -->
+<div id="s3" class="step">
+  <div class="content" style="text-align:center">
+    <div class="suc-icon">✓</div>
+    <div class="ttl" style="text-align:center;margin-bottom:8px">Enquiry Submitted!</div>
+    <p style="font-size:13px;color:#555;font-family:sans-serif;line-height:1.6;margin-bottom:16px">Thank you for choosing Narayanam. Our team will contact you within 2 hours to review your menu, confirm availability, and discuss the next steps.</p>
+    <div class="ref-box">
+      <div style="font-size:11px;color:#888;font-family:sans-serif;margin-bottom:4px">Your reference number</div>
+      <div id="refno" style="font-size:20px;color:#5C0A14;font-weight:bold;font-family:sans-serif"></div>
+      <div style="font-size:11px;color:#888;font-family:sans-serif;margin-top:6px">Please share this number when you contact us</div>
+    </div>
+    <div class="gold-line"></div>
+    <p style="font-size:13px;color:#555;font-family:sans-serif;margin-bottom:4px">For immediate assistance:</p>
+    <a href="tel:7545800800" style="display:block;font-size:18px;color:#5C0A14;font-weight:bold;font-family:sans-serif;text-decoration:none;margin:4px 0">+91 75458 00800</a>
+    <a href="mailto:dpurohit.brahma@gmail.com" style="display:block;font-size:13px;color:#888;font-family:sans-serif;text-decoration:none;margin-bottom:16px">dpurohit.brahma@gmail.com</a>
+    <button class="wabtn" onclick="waContact()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp Us
+    </button>
+    <button class="btn2" onclick="startOver()" style="margin-top:12px">Plan Another Event</button>
+  </div>
+</div>
+
+<!-- TOTAL BAR -->
+<div class="tbar" id="tbar">
+  <div class="tbar-l">
+    <div class="tl">Running total (excl. GST)</div>
+    <div class="tp" id="t_pp"></div>
+  </div>
+  <div style="text-align:right">
+    <div class="ta" id="t_amt">₹0</div>
+    <button class="vqb" onclick="showQuote()">View Quote →</button>
+  </div>
+</div>
+
+</div><!-- end .app -->
+
+<script>
+// ─── CONFIG ──────────────────────────────────────────────────
+const WA_NUMBER = '917545800800';
+const EMAIL = 'dpurohit.brahma@gmail.com';
+const MIN_G = 500;
+
+// ─── STATE ───────────────────────────────────────────────────
+const G = {name:'',mobile:'',date:'',guests:500,type:'',out:false};
+const SEL = {};
+
+const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+// ─── TABS ─────────────────────────────────────────────────────
+const TABS = [
+  {id:'bev',label:'Beverages'},
+  {id:'start',label:'Starters'},
+  {id:'chaat',label:'Chaat'},
+  {id:'global',label:'Global'},
+  {id:'mains',label:'Mains'},
+  {id:'regional',label:'Regional'},
+  {id:'dessert',label:'Desserts'},
+];
+
+let activeTab = 0;
+
+// ─── MENU DATA ────────────────────────────────────────────────
+const MENU = {
+bev:[
+  {id:'warmsal',label:'Warm Salutations',items:[
+    {id:'ws1',n:'Greet & Namaskar by Hostess',d:'Gracious welcome by our dedicated hostess',p:3300,flat:true},
+    {id:'ws2',n:'Belgian Chocolate Rolled Arabic Dish',d:'Delicate chocolate in authentic Arabic style',p:17},
+    {id:'ws3',n:'Gibbles — Pista Almond Bites',d:'Crispy pistachio & almond welcome bites',p:17},
+    {id:'ws4',n:'Tatula — Dry Fruit Honey Drizzle',d:'Assorted dry fruits with golden honey',p:33},
+    {id:'ws5',n:'Jamun / Spicy Guava Sparks',d:'Refreshing welcome bites',p:7},
+  ]},
+  {id:'hotbev',label:'Hot Beverages',note:'Complimentary cookies with all tea counters',items:[
+    {id:'t1',n:'Masala Tea',d:'In traditional kulhad + complimentary cookies',p:22},
+    {id:'t2',n:'Masala Tea & Coffee Combo',d:'Both together + complimentary cookies',p:33},
+    {id:'t3',n:'Assorted Dip Teas',d:'Jasmine, Orange, Earl Grey, English Breakfast, Assam, Darjeeling',p:8},
+    {id:'t4',n:'Kaava Counter (Winters only)',d:'Traditional Kashmiri herbal brew',p:33},
+    {id:'t5',n:'Arabica Coffee Station — CCD',d:'Americano, Latte, Cappuccino, Iced Mocha, Iced Latte',p:110},
+    {id:'t6',n:'Arabica Coffee Station — Starbucks',d:'Premium Starbucks experience',p:330},
+    {id:'t7',n:'Winter Specialty Counter',d:'Curated seasonal winter beverages',p:55},
+  ]},
+  {id:'lassibar',label:'Vrindavan Ki Lassi Bar',items:[
+    {id:'lb1',n:'Lassi Bar — Any 4 flavors',d:'Plain, Sweet, Salted, Rose, Mango, Strawberry',p:38500,flat:true},
+  ]},
+  {id:'mocktail',label:'Gracious Pour Journey — Mocktails',note:'Max 4 mocktails in rotation | 2.5 hrs service from event start',items:[
+    {id:'mk1',n:'Tier 1 Classic Pours (per variety)',d:'Virgin Mojito, Mango Tango, Blue Lagoon, Kokum Cooler etc.',p:22,qty:true,max:4},
+    {id:'mk2',n:'Tier 2 Signature Pours (per variety)',d:'Saffron Royale, Rose Glow, Tropical Sunset etc.',p:39,qty:true,max:4},
+  ]},
+  {id:'moltheatre',label:'Molecular Mocktail Theatre',items:[
+    {id:'mol1',n:'Full Molecular Theatre',d:'Martinis, Margaritas, Mojitos — premium sparkling glasses',p:88000,flat:true},
+    {id:'mol2',n:'Molecular Express Station',d:'Assorted soft drinks & mojitos — elegant display',p:49500,flat:true},
+  ]},
+  {id:'juice',label:'Rasgunj — Live Fresh Juice Station',note:'₹61/person per variety | No limit on varieties | Subject to seasonal availability',items:[
+    {id:'j1',n:'Fresh Juices (per variety)',d:'Sweet Lime, Orange, Pineapple, Red/Green Grapes, Watermelon, Pomegranate',p:61,qty:true,max:7},
+  ]},
+  {id:'shakes',label:'Nananam Signature Shakes Bar',note:'₹44/person per shake | Packed & served live in pet cans',items:[
+    {id:'sh1',n:'Premium Shakes (per variety)',d:'Vanilla, Chocolate, Mango, Strawberry, Oreo, Thandai etc.',p:44,qty:true,max:12},
+    {id:'sh2',n:'Super Premium Shakes (per variety)',d:'Saffron Pistachio, Belgian Chocolate, Matcha, Truffle etc.',p:44,qty:true,max:13},
+  ]},
+  {id:'cocktail',label:'Cocktail Story Bar',note:'Liquor & all licenses are sole responsibility of the host',items:[
+    {id:'cb1',n:'Standard Bar Package',d:'Mixologists, bartenders, glassware, mixers & bar snacks',p:88000,flat:true},
+    {id:'cb2',n:'Add: Female Foreign Celebrity Mixologist',d:'Per mixologist (can select multiple)',p:38500,flat:true,qty:true,max:5},
+  ]},
+  {id:'grazing',label:'The Grazing Board Experience',items:[
+    {id:'gr1',n:'Full Grazing Board',d:'Cheese, dips, breads, fruits, nuts, pickles & sweets — live styling by artist',p:66000,flat:true},
+  ]},
+],
+start:[
+  {id:'tandoor',label:'Clay Oven Story — Tandoor & Kebabs',note:'Max 4 items in rotation | 2.5 hrs service | ₹44/person per item',items:[
+    {id:'tan1',n:'Paneer Tikkas (per variety)',d:'Classic, Achari, Hariyali, Stuffed, Afghani, Malai',p:44,qty:true,max:4},
+    {id:'tan2',n:'Mushroom & Vegetable Tandoor (per variety)',d:'Mushroom, Broccoli, Cauliflower, Baby Corn, Zucchini, Lotus Stem etc.',p:44,qty:true,max:4},
+    {id:'tan3',n:'Seekh & Galouti Kebabs (per variety)',d:'Corn Seekh, Kathal Seekh, Hara Bhara, Rajma Galouti etc.',p:44,qty:true,max:4},
+    {id:'tan4',n:'Soya Chaap (per variety)',d:'Classic, Achari, Malai Soya Chaap',p:44,qty:true,max:3},
+    {id:'tan5',n:'Premium Tandoor (per variety)',d:'Morel Mushroom, Truffle Paneer, Smoked Paneer Tikka',p:44,qty:true,max:3},
+  ]},
+  {id:'indianb',label:'Indian Small Bites',note:'Max 4 items in rotation | ₹44/person per item',items:[
+    {id:'ib1',n:'Mini Samosas & Kachoris (per variety)',d:'Paneer, Mutter, Onion Kachori',p:44,qty:true,max:4},
+    {id:'ib2',n:'Pakoras (per variety)',d:'Corn, Spinach, Paneer, Bread, Mirchi Bajji',p:44,qty:true,max:4},
+    {id:'ib3',n:'South Indian Bites (per variety)',d:'Mini Medu Vada, Rava Idli, Mini Uttapam, Mini Dhokla',p:44,qty:true,max:4},
+    {id:'ib4',n:'Other Indian Bites (per variety)',d:'Aloo Tikki, Paneer Roll, Cheese Corn Balls, Handvo',p:44,qty:true,max:4},
+  ]},
+  {id:'asiansec',label:'Asian Vegetarian Starters',note:'Max 4 items in rotation | ₹44/person per item',items:[
+    {id:'as1',n:'Dim Sum & Gyoza (per variety)',d:'Vegetable Dim Sum, Korean Gyoza, Cheese Corn Gyoza',p:44,qty:true,max:3},
+    {id:'as2',n:'Sushi & Maki (per variety)',d:'Veg Sushi, Avocado Maki, Cucumber Roll, Korean Dragon Roll',p:44,qty:true,max:4},
+    {id:'as3',n:'Bao & Spring Rolls (per variety)',d:'Mushroom Bao, Crispy Tofu, Spring Rolls, Tempura',p:44,qty:true,max:4},
+    {id:'as4',n:'Korean & Thai Items (per variety)',d:'Tteokbokki, Kimchi Pancake, Thai Satay, Lemongrass Tofu',p:44,qty:true,max:4},
+    {id:'as5',n:'Momos (per variety)',d:'Steamed, Fried, Tandoori Momos',p:44,qty:true,max:3},
+    {id:'as6',n:'Soup Shots (per variety)',d:'Tom Yum, Miso, Wonton, Manchow',p:44,qty:true,max:4},
+  ]},
+  {id:'contsec',label:'Continental & European Starters',note:'Max 4 items in rotation | ₹44/person per item',items:[
+    {id:'cs1',n:'Bruschetta & Crostini (per variety)',d:'Tomato & Basil, Olive & Feta, Wild Mushroom, Pesto',p:44,qty:true,max:4},
+    {id:'cs2',n:'Tartlets & Quiche (per variety)',d:'Spinach & Cheese, Mushroom & Gruyere, Beetroot Goat Cheese',p:44,qty:true,max:4},
+    {id:'cs3',n:'Mediterranean Bites (per variety)',d:'Spanakopita, Borek, Falafel, Halloumi Skewers',p:44,qty:true,max:4},
+    {id:'cs4',n:'French & Italian Bites (per variety)',d:'Arancini, Gougeres, Camembert Fritters, Mini Wellington',p:44,qty:true,max:4},
+    {id:'cs5',n:'Other Continental (per variety)',d:'Caprese Skewers, Patatas Bravas, Corn Croquettes etc.',p:44,qty:true,max:4},
+  ]},
+],
+chaat:[
+  {id:'panibatashe',label:'Counter 1 — Pani Batashe | ₹44/guest',items:[
+    {id:'pb1',n:'Pani Batashe Counter',d:'Guest chooses style at counter: Jamshedpur, Calcutta or Delhi',p:44},
+  ]},
+  {id:'kolkata',label:'Counter 2 — Kolkata Corner | ₹55/guest per item',items:[
+    {id:'kk1',n:'Calcutta Club Kachori with Aloo Kali Mirchi Sabzi',d:'Flaky kachori with bold black pepper potato curry',p:55},
+    {id:'kk2',n:'Luchi with Aloo Dam',d:'Deep fried flaky puri with spiced potato',p:55},
+    {id:'kk3',n:'Jhalmuri',d:'Puffed rice with mustard oil & spices',p:55},
+    {id:'kk4',n:'Chana Jor Garam',d:'Spiced flattened chickpeas',p:55},
+    {id:'kk5',n:'Kathi Roll',d:'Flaky paratha with spiced filling',p:55},
+    {id:'kk6',n:'Ghugni Chaat',d:'Spiced yellow peas chaat',p:55},
+  ]},
+  {id:'bihari',label:'Counter 3 — Bihari Litti Chokha | ₹55/guest',note:'Complete platter served in desi ghee',items:[
+    {id:'bh1',n:'Full Litti Chokha Platter',d:'Litti + Aloo Chokha + Baingan Bharta + Tomato Chutney + Green Chilies',p:55},
+  ]},
+  {id:'banaras',label:'Counter 4 — Banarasi Tamatar Chaat | ₹55/guest',items:[
+    {id:'bn1',n:'Banarasi Tamatar Chaat',d:'Authentic Banaras spiced tomato chaat with signature garnish',p:55},
+  ]},
+  {id:'mathura',label:'Counter 5 — Mathura Corner | ₹55/guest per dish',items:[
+    {id:'mt1',n:'Bedmi Kachori with Sitafal ki Sabzi',d:'Mathura breakfast specialty',p:55},
+    {id:'mt2',n:'Mathura Aloo Tikki Chaat',d:'Local Mathura style tikki chaat',p:55},
+    {id:'mt3',n:'Kanji Vada',d:'Fermented mustard water with vadas',p:55},
+  ]},
+  {id:'delhi',label:'Counter 6 — Delhi Chaat Station | ₹55/guest per dish',items:[
+    {id:'dl1',n:'Moradabadi Dal with Biscuit Roti',d:'Classic Moradabad specialty',p:55},
+    {id:'dl2',n:'Ramladoo',d:'Traditional Delhi preparation',p:55},
+    {id:'dl3',n:'Gujia Dahi Vada',d:'Festive style dahi vada',p:55},
+    {id:'dl4',n:'Delhi Style Dahi Bhalla',d:'Classic Delhi dahi bhalla',p:55},
+    {id:'dl5',n:'Strawberry Dahi Vada',d:'Fusion strawberry dahi vada',p:55},
+    {id:'dl6',n:'Mango Dahi Vada',d:'Seasonal mango dahi vada',p:55},
+    {id:'dl7',n:'Moonglet',d:'Delhi chaat specialty',p:55},
+    {id:'dl8',n:'Matar Patila Kulcha',d:'Classic Delhi street kulcha',p:55},
+    {id:'dl9',n:'Chole Kulche',d:'Iconic Delhi street favorite',p:55},
+  ]},
+  {id:'alootikki',label:'Counter 7 — Aloo Tikki Chaat | ₹55/guest',note:'ONE option served per event — host selects before event',items:[
+    {id:'at1',n:'Option A: Aloo Tikki with Lapetu Chole & Fruit Chutney',d:'',p:55,radio:'alootikki'},
+    {id:'at2',n:'Option B: Laccha Aloo Tikki Chaat',d:'',p:55,radio:'alootikki'},
+    {id:'at3',n:'Option C: Chole Aloo Tikki Chaat',d:'',p:55,radio:'alootikki'},
+  ]},
+  {id:'rajasthani',label:'Counter 8 — Rajasthani Chaat | ₹55/guest per dish',items:[
+    {id:'rj1',n:'Jodhpuri Pyaaz Kachori Chaat',d:'Classic Jodhpur flaky kachori chaat',p:55},
+    {id:'rj2',n:'Jodhpuri Mirchi Vada',d:'Green chili fritters Jodhpur style',p:55},
+    {id:'rj3',n:'Moong Dal Chilla — Assorted Stuffing',d:'Moong crepe with choice of stuffing',p:55},
+    {id:'rj4',n:'Palak Moong Dal Chilla',d:'Spinach moong crepe',p:55},
+    {id:'rj5',n:'Beetroot Moong Dal Chilla',d:'Vibrant beetroot moong crepe',p:55},
+    {id:'rj6',n:'Paneer Stuffed Moong Dal Chilla',d:'Rich paneer filled moong crepe',p:55},
+  ]},
+  {id:'mumbai',label:'Counter 9 — Mumbai Corner',items:[
+    {id:'mu1',n:'Bav Bhaji',d:'Mumbai street specialty',p:55},
+    {id:'mu2',n:'Croissant Bhaji',d:'Fusion Mumbai croissant bhaji',p:88},
+    {id:'mu3',n:'Vada Pav',d:"Mumbai's iconic street burger",p:55},
+    {id:'mu4',n:'Misal Pav',d:'Spiced sprout curry with pav',p:55},
+    {id:'mu5',n:'Ginny Dosa',d:'Mumbai style dosa',p:55},
+    {id:'mu6',n:'Ragda Pattice',d:'Potato patties with white pea curry',p:55},
+  ]},
+  {id:'rollswraps',label:'Counter 10 — Rolls & Wraps | ₹55/guest per dish',items:[
+    {id:'rw1',n:'Kathi Roll — Hyderabadi Style',d:'Choice of paneer, vegetable or potato filling',p:55},
+    {id:'rw2',n:'Veg Roll — Calcutta Style',d:'Authentic Calcutta style veg roll',p:55},
+    {id:'rw3',n:'Frankies — Mumbai Style',d:'Mumbai street style frankies',p:55},
+  ]},
+  {id:'excl',label:'Counter 11 — Exclusive Chaat Counter',items:[
+    {id:'ec1',n:'Khajur Ki Chaat',d:'Date based exotic chaat',p:55},
+    {id:'ec2',n:'Fruit Kulfi Ki Chaat',d:'Kulfi with chaat elements',p:55},
+    {id:'ec3',n:'Shahi Kangan Chaat',d:'Royal bangle shaped chaat',p:55},
+    {id:'ec4',n:'China Ball Chaat',d:'Exotic spherical chaat',p:55},
+    {id:'ec5',n:'Exotic Wedge Veg Sizzler Chaat',d:'Sizzler style vegetable chaat',p:55},
+    {id:'ec6',n:'Paan Patta Chaat',d:'Betel leaf style chaat',p:55},
+    {id:'ec7',n:'Peri Peri Palak Patta Chaat',d:'Peri peri spinach leaf chaat',p:55},
+    {id:'ec8',n:'Kanpur Maliyo / Dulat Ki Chaat',d:'Premium Kanpur specialty',p:88},
+    {id:'ec9',n:'Aloo Kachalu Chaat',d:'Spiced potato & yam chaat',p:55},
+    {id:'ec10',n:'Shakarkandi Ki Chaat',d:'Sweet potato chaat',p:55},
+    {id:'ec11',n:'Corn Cone Chaat',d:'Fresh corn in cone chaat',p:55},
+    {id:'ec12',n:'Raj Kachori Chaat',d:'Large kachori chaat bowl',p:55},
+    {id:'ec13',n:'Aloo Tokri Laccha Chaat',d:'Potato basket laccha chaat',p:55},
+    {id:'ec14',n:'Moth Ki Chaat',d:'Spiced moth bean chaat',p:55},
+    {id:'ec15',n:'Boat Moth Chaat',d:'Boat shaped moth chaat',p:55},
+  ]},
+  {id:'guj_pkg',label:'Counter 12 — Gujarati Station (Complete Package)',items:[
+    {id:'gp1',n:'Full Gujarati Package',d:'Dabeli, Rice Dhokla, Tiranga Dhokla, Surat Locho, Panki, Handvo, Patra, Fafda, Sev Khamni, Sandwich Dhokla',p:88000,flat:true},
+  ]},
+  {id:'dak_pkg',label:'Counter 13 — Dakshin Fusion (Complete Package)',items:[
+    {id:'dp1',n:'Full Dakshin Fusion Package',d:'5 Idlis + 5 Dosas + 3 Vadas + 4 Rice dishes + chutneys, sambar & filter coffee',p:148500,flat:true},
+  ]},
+  {id:'kerala',label:'Counter 14 — Kerala Corner | ₹55/guest per dish',items:[
+    {id:'ke1',n:'Appam with Veg Kurma',d:'Lacy rice pancakes with vegetable kurma',p:55},
+    {id:'ke2',n:'Paniyaram with Assorted Chutneys',d:'Crispy rice lentil dumplings',p:55},
+  ]},
+  {id:'karnataka',label:'Counter 15 — Karnataka Corner | ₹55/guest per dish',note:'All served with assorted chutneys & sambar',items:[
+    {id:'kn1',n:'Thatte Idli',d:'Large flat idli — Karnataka specialty',p:55},
+    {id:'kn2',n:'Benne Dosa',d:'Butter dosa — Davangere style',p:55},
+    {id:'kn3',n:'Neer Dosa',d:'Paper thin delicate rice crepes',p:55},
+  ]},
+],
+global:[
+  {id:'dimsumbar',label:'Station 1 — Crystal Dim Sum Bar | ₹110/guest',items:[
+    {id:'ds1',n:'Crystal Dim Sum Bar',d:'4 transparent steamed dim sum — soy sauce, chili oil & Asian plum sauce',p:110},
+  ]},
+  {id:'sushi',label:'Station 2 — Sushi Studio | ₹138/guest',items:[
+    {id:'su1',n:'Sushi Studio',d:'Avocado Maki, Tempura Roll, Spicy Paneer Roll, Sushi Salad Cups',p:138},
+  ]},
+  {id:'flavforest',label:'Station 3 — Flavours of Forests | ₹110/guest',items:[
+    {id:'ff1',n:'Flavours of Forests',d:'Shawarma + hummus bar + tzatziki + falafel + mezze platter',p:110},
+  ]},
+  {id:'wok',label:'Station 4 — The Dancing Wok | ₹110/guest',items:[
+    {id:'wk1',n:'The Dancing Wok',d:'Live Mongolian BBQ — vegetables, satay, noodles & rice in oriental sauces',p:110},
+  ]},
+  {id:'pizza_sec',label:'Station 5 — Pizzeria | ₹138/guest',note:'Guest selects any 4 from 20 pizza varieties',
+   pkg:{max:4,items:[
+    {id:'pz1',n:'Tomato Concasse'},{id:'pz2',n:'Farm House'},{id:'pz3',n:'Margherita Classica'},
+    {id:'pz4',n:'Truffle Mushroom'},{id:'pz5',n:'Pesto Primavera'},{id:'pz6',n:'Quattro Formaggi'},
+    {id:'pz7',n:'Spinach & Ricotta'},{id:'pz8',n:'BBQ Paneer'},{id:'pz9',n:'Peri Peri Paneer'},
+    {id:'pz10',n:'Mediterranean'},{id:'pz11',n:'Roasted Garlic & Brie'},{id:'pz12',n:'Mexican Fiesta'},
+    {id:'pz13',n:'Sun-Dried Tomato & Basil'},{id:'pz14',n:'Caramelised Onion & Goat Cheese'},
+    {id:'pz15',n:'Arrabbiata Diavola'},{id:'pz16',n:'Zucchini & Feta'},{id:'pz17',n:'Corn & Cheese'},
+    {id:'pz18',n:'Indo-Italian Tikka'},{id:'pz19',n:'Napoli Classico'},{id:'pz20',n:'Wild Rocket & Parmesan'},
+   ],basePrice:138}},
+  {id:'spanish_sec',label:'Station 6 — Spanish Tapas Station',
+   spanishItems:[
+    {id:'spi1',n:'Patatas Bravas'},{id:'spi2',n:'Spanish Roasties'},{id:'spi3',n:'Pan Con Tomate'},
+    {id:'spi4',n:'Pimientos de Padron'},{id:'spi5',n:'Tortilla Espanola'},{id:'spi6',n:'Croquetas de Queso'},
+    {id:'spi7',n:'Escalivada'},{id:'spi8',n:'Berenjenas con Miel'},{id:'spi9',n:'Champiñones al Ajillo'},
+    {id:'spi10',n:'Mini Vegetable Paella'},{id:'spi11',n:'Gambas al Ajillo (Veg)'},
+   ],items:[
+    {id:'sp0',n:'Patatas Bravas Only',d:'Crispy potatoes with smoky bravas sauce & aioli',p:55},
+    {id:'sp_full',n:'Full Tapas Counter — Any 4 dishes',d:'Select 4 dishes from the list',p:138,spanishFull:true},
+   ]},
+  {id:'mexican_sec',label:'Station 7 — Mexican Fiesta',note:'2 dishes = ₹110/guest | Each extra dish = +₹55/guest',
+   mexItems:[
+    {id:'mx1',n:'Tacos',d:'Soft/crispy shells with assorted stuffing'},
+    {id:'mx2',n:'Nachos',d:'Crispy chips with salsa, guacamole & jalapenos'},
+    {id:'mx3',n:'Quesadillas',d:'Grilled flatbread with cheese & stuffing'},
+    {id:'mx4',n:'Loaded Fajitas',d:'Sizzling grilled vegetables with peppers'},
+    {id:'mx5',n:'Mexican Street Corn (Elote)',d:'Grilled corn with mayo, cheese & chili'},
+    {id:'mx6',n:'Churros',d:'Crispy dough sticks with cinnamon sugar'},
+    {id:'mx7',n:'Guacamole & Chips',d:'Fresh avocado dip with tortilla chips'},
+   ],items:[]},
+  {id:'pasta_sec',label:'Station 8 — Pasta Piazza',items:[
+    {id:'pa1',n:'Standard Pasta',d:'Fettuccine, spirals, penne + pesto, vegetable or arrabbiata sauce',p:110},
+    {id:'pa2',n:'Pasta in Cheese Bowl',d:'Same pasta elevated in a wheel of cheese',p:165},
+  ]},
+  {id:'bigdish',label:'Station 9 — Garlic Rice & Big Dish | ₹55/guest per dish',items:[
+    {id:'bd1',n:'Mushroom Stroganoff',d:'Creamy Russian style mushroom gravy',p:55},
+    {id:'bd2',n:'Vegetable Thai Green Curry',d:'Coconut milk curry with exotic vegetables',p:55},
+    {id:'bd3',n:'Paneer Butter Masala',d:'Rich tomato cream gravy with paneer',p:55},
+    {id:'bd4',n:'Ratatouille Provencal',d:'Classic French roasted vegetable stew',p:55},
+    {id:'bd5',n:'Moroccan Vegetable Tagine',d:'Slow cooked spiced vegetable stew',p:55},
+    {id:'bd6',n:'Hungarian Vegetable Goulash',d:'Paprika rich vegetable stew',p:55},
+    {id:'bd7',n:'Japanese Vegetable Curry',d:'Mild aromatic Japanese style curry',p:55},
+  ]},
+  {id:'risotto',label:'Station 10 — Risotto Station | ₹88/guest per variety',items:[
+    {id:'ri1',n:'Mushroom & Truffle Risotto',d:'Wild mushrooms with truffle oil finish',p:88},
+    {id:'ri2',n:'Pesto & Sun-Dried Tomato Risotto',d:'Basil pesto with sun-dried tomato',p:88},
+    {id:'ri3',n:'Saffron & Parmesan Risotto',d:'Classic Milanese style with saffron',p:88},
+    {id:'ri4',n:'Spinach & Goat Cheese Risotto',d:'Creamy spinach with tangy goat cheese',p:88},
+    {id:'ri5',n:'Roasted Beetroot Risotto',d:'Earthy beetroot with parmesan & thyme',p:88},
+    {id:'ri6',n:'Four Cheese Risotto',d:'Mozzarella, parmesan, gorgonzola & brie',p:88},
+    {id:'ri7',n:'Lemon & Asparagus Risotto',d:'Fresh citrus with tender asparagus',p:88},
+  ]},
+  {id:'gnocchi',label:'Station 11 — Gnocchi & Ravioli Live Counter | ₹88/guest',items:[
+    {id:'gn1',n:'Gnocchi & Ravioli Station',d:'Live action counter — 8 sauce choices',p:88},
+  ]},
+  {id:'teppan',label:'Station 12 — Imperial Flaming Teppanyaki | ₹165/guest',items:[
+    {id:'tp1',n:'Imperial Flaming Teppanyaki Theatre',d:'Live grill by master chefs — vegetables, sauces & rice/noodles',p:165},
+  ]},
+  {id:'thai',label:'Station 13 — Sizzling Thailand | ₹110/guest',items:[
+    {id:'th1',n:'Sizzling Thailand',d:'Thai Green & Red Curry, Blue Jasmine Rice, Som Tam, Kimchi Salad',p:110},
+  ]},
+  {id:'baked',label:'Station 14 — Baked Delights | ₹55/guest per dish + garlic bread',items:[
+    {id:'bk1',n:'Baked Penne Arrabbiata',d:'Penne in spicy tomato sauce with cheese crust',p:55},
+    {id:'bk2',n:'Baked Spinach & Ricotta Cannelloni',d:'Pasta tubes with spinach & ricotta in bechamel',p:55},
+    {id:'bk3',n:'Baked Mushroom Lasagne',d:'Layered pasta with wild mushroom & bechamel',p:55},
+    {id:'bk4',n:'Baked Mac & Cheese',d:'Creamy macaroni with golden cheese crust',p:55},
+    {id:'bk5',n:'Baked Vegetable Moussaka',d:'Greek layered eggplant & potato bake',p:55},
+    {id:'bk6',n:'Baked Stuffed Bell Peppers',d:'Bell peppers with spiced rice & cheese',p:55},
+    {id:'bk7',n:'Baked Potato Gratin',d:'Thinly sliced potatoes in cream & cheese',p:55},
+    {id:'bk8',n:'Baked Paneer & Vegetable Casserole',d:'Spiced paneer & vegetables in rich baked sauce',p:55},
+  ]},
+  {id:'bingbao',label:'Station 15 — Bing & Bao Station | ₹88/guest',items:[
+    {id:'bb1',n:'Bing & Bao Station',d:'All 3 bao varieties: Crispy Cottage Cheese, Garden Green, Korean Cheese Corn',p:88},
+  ]},
+  {id:'momobar',label:'Station 16 — Nepali Momo Bar | ₹44/guest — any 4 varieties',items:[
+    {id:'mb1',n:'Nepali Momo Bar',d:'Any 4 of: Veg Steamed, Cheese Corn, Fried, Tandoori Momo + Zhol Nepali broth',p:44},
+  ]},
+  {id:'premium_global',label:'Premium Global Stations | ₹550/guest (first 500) | ₹275 above 500',items:[
+    {id:'pg1',n:'Levant Live',d:'Lebanese & Middle Eastern — Manakeesh, Fattoush, Sambousek',p:550},
+    {id:'pg2',n:'Nusantara',d:'Indonesian & Malaysian — Nasi Goreng, Rendang, Gado Gado',p:550},
+    {id:'pg3',n:'Seoul Kitchen',d:'Korean — Bibimbap, Pajeon, Tteok Skewers',p:550},
+    {id:'pg4',n:'Greek Agora',d:'Mediterranean — Spanakopita, Greek Salad, Halloumi',p:550},
+    {id:'pg5',n:'Sakura',d:'Japanese — Ramen Shots, Okonomiyaki, Tempura',p:550},
+    {id:'pg6',n:'Moroccan Souk',d:'Moroccan — Tagine, Harira Shots, Msemen',p:550},
+    {id:'pg7',n:'Persian Garden',d:'Persian — Zereshk Polo, Kashk e Bademjan',p:550},
+    {id:'pg8',n:"Pho & Co",d:'Vietnamese — Pho Shots, Banh Mi, Fresh Rolls',p:550},
+    {id:'pg9',n:'Istanbul Bazaar',d:'Turkish — Gozleme, Mercimek Shots, Borek',p:550},
+    {id:'pg10',n:'Dessert Around The World',d:'French Crepes, Belgian Waffles, Panna Cotta, Baklava',p:138},
+  ]},
+],
+mains:[
+  {id:'soups',label:'The Broth Collective — Soups',note:'Guest may select any 1, 2, or 3 soups',items:[
+    {id:'so1',n:'Indian Soups (per variety)',d:'Shorba, Dal Shorba, Rasam, Mulligatawny, Palak Shorba etc.',p:22,qty:true,max:3},
+    {id:'so2',n:'Asian Soups (per variety)',d:'Hot & Sour, Tom Yum, Miso, Manchow, Ramen Broth etc.',p:22,qty:true,max:3},
+    {id:'so3',n:'Continental Soups (per variety)',d:'French Onion, Mushroom, Minestrone, Gazpacho etc.',p:22,qty:true,max:3},
+    {id:'so4',n:'Indonesian Laksa (live station)',d:'Rich coconut curry noodle soup',p:44},
+    {id:'so5',n:'Burmese Khao Suey (live station)',d:'Coconut milk noodle soup with assorted condiments',p:44},
+  ]},
+  {id:'salads',label:'The Harvest Table — Salads',items:[
+    {id:'sa1',n:'Indian Salads (per variety)',d:'Kachumber, Sprout Chaat, Tandoori Paneer, Beetroot Coconut etc.',p:17,qty:true,max:12},
+    {id:'sa2',n:'Asian Salads (per variety)',d:'Som Tam, Wakame, Gado Gado, Japchae, Banh Mi Slaw etc.',p:22,qty:true,max:12},
+    {id:'sa3',n:'Continental Salads (per variety)',d:'Caesar, Greek, Caprese, Tabbouleh, Panzanella etc.',p:22,qty:true,max:12},
+    {id:'sa4',n:'Regular Cheese Board',d:'Cheddar, Gouda, Brie + crackers, grapes & honey',p:110},
+    {id:'sa5',n:'Premium Cheese Board',d:'Parmesan, Camembert, Gorgonzola, Manchego, Truffle Cheese',p:165},
+    {id:'sa6',n:'Live DIY Salad Counter',d:'Exotic vegetables from 3 cuisines + 8 dressings + full toppings bar',p:165},
+  ]},
+  {id:'curries',label:'The Curry Canvas — Indian Curries',items:[
+    {id:'cu1',n:'Paneer Dishes (per variety)',d:'50 varieties — Truffle, Edamame Korma, Chettinad, Cherry Tomato, Miso, Wasabi etc.',p:61,qty:true,max:10},
+    {id:'cu2',n:'Kofta Dishes (per variety)',d:'Fig Kofta ⭐, Malai, Shaam Savera, Truffle Kofta etc.',p:61,qty:true,max:5},
+    {id:'cu3',n:'Vegetable Curries (per variety)',d:'50 varieties — Edamame Masala, Truffle Mushroom, Sarson Saag etc.',p:50,qty:true,max:8},
+    {id:'cu4',n:'Potato Dishes (per variety)',d:'20 varieties — Dum Aloo, Aloo Posto, Truffle Aloo etc.',p:50,qty:true,max:5},
+    {id:'cu5',n:'Indian Breads (any 5)',d:'20 Tandoor + 9 Tawa + 5 Karahi varieties',p:66},
+  ]},
+  {id:'dal',label:'Dal Section',items:[
+    {id:'da1',n:'Dal from Menu (per variety)',d:'Dabbuk Dal Makhani ⭐, Dal Tadka, Panchmel, Kashmiri, Gujarati etc.',p:44,qty:true,max:5},
+    {id:'da2',n:'Live Yellow Dal Fry Station',d:'Fresh yellow dal prepared live with ghee drizzle',p:66},
+  ]},
+  {id:'rice',label:'Rice Section',items:[
+    {id:'rc1',n:'Biryani / Pulao from Menu (per variety)',d:'Hyderabadi, Kolkata, Kashmiri, Truffle Mushroom Pulao etc.',p:44,qty:true,max:5},
+    {id:'rc2',n:'Khayali Tawa Pulao Station',d:'6 pulaos cooked live on tawa',p:88},
+    {id:'rc3',n:'Khayali Biryani Station (any 3)',d:'Choose any 3 biryanis from full menu',p:110},
+    {id:'rc4',n:'Traditional Kulhar Rice Bowls (per variety)',d:'Rajma Chawal, Chole Palak, Bajre Ki Khichdi etc. in clay kulhars',p:66,qty:true,max:7},
+    {id:'rc5',n:'Fusion Kulhar Rice Bowls (per variety)',d:'Thai Green Curry, Korean Bibimbap, Miso Mushroom — in clay kulhars',p:77,qty:true,max:3},
+    {id:'rc6',n:'Bikaner Dalma Khichdi (live tawa)',d:'Traditional dal & rice khichdi — ghee, papad & pickle',p:44},
+  ]},
+  {id:'fruits',label:'Fruits Bar — On Lettuce',note:'Subject to seasonal availability | Confirmed 30 days prior to event',items:[
+    {id:'fr1',n:'Package 1 — Indian Platter',d:'8 seasonal Indian fruits on lettuce',p:110},
+    {id:'fr2',n:'Package 2 — Indian & Imported',d:'5 Indian + 5 imported fruits incl. cherries & berries (excl. mangosteen)',p:198},
+    {id:'fr3',n:'Package 3 — Exotic World Premium',d:'World fruits + mangosteen + cherries + berries + chocolate fountain',p:880},
+  ]},
+],
+regional:[
+  {id:'pahadi',label:'Pahadi Rasoi — Himachali & Uttarakhand',regional:true,
+   curries:['Pahadi Rajma','Chana Madra','Sepu Vadi','Khatta','Aloo Palda','Kachmauli','Gahat Ki Dal Curry','Jholi','Baadi','Shalgam Curry'],
+   starters:['Til Aloo','Pahadi Aloo Ke Gutke','Bhang Ki Chutney Aloo','Kumaoni Raita Bites','Madua Crackers'],
+   chutneys:['Bhang Ki Chutney','Til Ki Chutney','Pahadi Lehsun Chutney','Timru Chutney','Aam Ka Achaar'],
+   breads:['Mandua Ki Roti','Siddu','Babru','Bhatooru','Til Ki Roti'],maxBreads:1,
+   dals:['Gahat Ki Dal','Pahadi Toor Dal','Urad Dal Pahadi','Kulath Dal','Chana Dal Himachali'],
+   rices:['Pahadi Chawal','Jhangora','Steamed Basmati','Jeera Pahadi Rice','Til Chawal'],
+  },
+  {id:'kashmir',label:'Kashmir Ki Vaadi — Kashmiri Cuisine',regional:true,
+   curries:['Dum Aloo Kashmiri','Nadru Yakhni','Chaman Kaliya','Rajma Gogji','Kashmiri Haak','Al Yakhni','Chok Wangun','Kashmiri Paneer Masala','Nadru Palak','Modur Pulao Curry'],
+   starters:['Nadru Chips','Kashmiri Aloo Tikki','Shufta Bites','Lotus Stem Kebab','Kashmiri Paneer Bites'],
+   chutneys:['Doon Chetin (Walnut)','Kashmiri Tomato Chutney','Nadru Chutney','Kashmiri Lehsun Chutney','Kashmiri Pudina Chutney'],
+   breads:['Kashmiri Lavasa','Sheermal','Baqerkhani','Tsot','Kashmiri Kulcha'],maxBreads:1,
+   dals:['Dal Kashmiri','Maa Ki Dal','Rajma Dal','Moong Dal Kashmiri','Chana Dal Kashmiri'],
+   rices:['Kashmiri Pulao','Modur Pulao','Steamed Basmati','Zeera Rice','Tahari'],
+  },
+  {id:'gujarat',label:'Gujarat Nu Jaman — Gujarati Cuisine',regional:true,
+   curries:['Undhiyu','Sev Tamatar','Ringan Batata Nu Shaak','Dudhi Chana Dal','Gujarati Kadhi','Batata Nu Shaak','Valor Muthia','Surati Dal','Kela Nu Shaak','Methi Thepla Shaak'],
+   starters:['Khandvi Bites','Dhokla Bites','Dabeli Bites','Methi Muthia','Patra Bites'],
+   chutneys:['Lehsun Ki Chutney','Tamarind Date Chutney','Green Coriander Chutney','Papaya Chutney','Til Chutney'],
+   breads:['Thepla','Bajra Rotla','Puran Poli','Methi Puri','Bhakhri'],maxBreads:1,
+   dals:['Gujarati Dal','Panchkuti Dal','Surati Dal','Moong Dal Gujarati','Chana Dal Baati'],
+   rices:['Vagharela Chawal','Khichdi','Steamed Basmati','Gujarati Pulao','Saffron Rice'],
+  },
+  {id:'andhra',label:'Andhra Bhojanam — Andhra Cuisine',regional:true,
+   curries:['Gongura Pappu','Gutti Vankaya','Aloo Curry Andhra','Pesara Pappu','Drumstick Curry','Bendakaya Fry','Tomato Pappu','Majjiga Pulusu','Kobbari Milk Curry','Raw Banana Curry'],
+   starters:['Punugulu','Pesarattu Bites','Aloo Bajji','Mirapakaya Bajji','Vada Bites'],
+   chutneys:['Gongura Chutney','Peanut Chutney','Tomato Pachadi','Coconut Chutney','Sesame Chutney'],
+   breads:['Jolada Roti','Sajja Roti','Bobbatlu','Andhra Paratha','Phulka'],maxBreads:1,
+   dals:['Pappu','Gongura Pappu','Tomato Pappu','Pesara Pappu','Chana Dal Andhra'],
+   rices:['Pulihora','Coconut Rice','Lemon Rice','Curd Rice','Bisi Bele Bath'],
+  },
+  {id:'bengali',label:'Banglar Ranna — Bengali Cuisine',regional:true,
+   curries:['Aloo Posto','Cholar Dal Curry','Shukto','Dhokar Dalna','Echorer Dalna','Mochar Ghonto','Paneer Dalna','Begun Bhaja','Niramish Alur Dom','Kumro Tarkari'],
+   starters:['Alur Chop','Telebhaja Bites','Banana Blossom Fritters','Beguni','Chholar Dal Bites'],
+   chutneys:['Tomato Khejur Chutney','Aam Kasundi','Kasundi','Tamarind Chutney Bengali','Nolen Gur Chutney'],
+   breads:['Luchi','Radhaballabhi','Koraishutir Kochuri','Daler Bora Roti','Mughlai Paratha'],maxBreads:1,
+   dals:['Cholar Dal','Musur Dal','Moong Dal Bhaja','Biulir Dal','Panchphoron Dal'],
+   rices:['Gobindo Bhog Rice','Basanti Pulao','Khichuri','Steamed Bengali Rice','Ghee Bhat'],
+  },
+  {id:'marwadi',label:'Marwad Ri Rasoi — Rajasthani Cuisine',regional:true,
+   curries:['Dal Baati Churma','Ker Sangri','Gatta Curry','Panchmel Dal','Kadhi Pakora Rajasthani','Papad Ki Sabzi','Sangri Ki Sabzi','Aloo Mangodi','Bajre Ki Raab','Chakki Ki Shak'],
+   starters:['Pyaaz Kachori Bites','Mirchi Vada','Dal Baati Bites','Mawa Kachori Bites','Chakki Ki Shak Bites'],
+   chutneys:['Lehsun Ki Chutney','Dhaniya Pudina','Ker Sangri Chutney','Tamarind Chutney','Aam Ki Launji'],
+   breads:['Baati','Bajre Ki Roti','Missi Roti','Makki Ki Roti','Puran Poli'],maxBreads:1,
+   dals:['Panchmel Dal','Dal Makhani Marwadi','Mogar Dal','Chana Dal Rajasthani','Bajre Ki Raab'],
+   rices:['Bajre Ki Khichdi','Rajasthani Pulao','Steamed Basmati','Jeera Rice','Moong Dal Khichdi'],
+  },
+  {id:'maharashtra',label:'Maharashtracha Swad — Maharashtrian',regional:true,
+   curries:['Pithla','Zunka','Bharli Vangi','Varan','Kolhapuri Vegetable','Matki Usal','Shengdana Amti','Saag','Batata Rassa','Hirva Vatana Usal'],
+   starters:['Sabudana Vada','Batata Vada','Thalipeeth Bites','Kanda Bhaji','Chakli Bites'],
+   chutneys:['Dry Garlic Chutney','Peanut Chutney','Green Coriander Chutney','Tamarind Jaggery Chutney','Coconut Chutney'],
+   breads:['Bhakri','Thalipeeth','Puran Poli','Amboli','Ghavan'],maxBreads:1,
+   dals:['Varan','Amti','Katachi Amti','Matki Dal','Moong Dal Maharashtrian'],
+   rices:['Varan Bhat','Masale Bhat','Vangi Bhat','Steamed Rice','Kanda Pohe'],
+  },
+  {id:'punjabi',label:'Punjab Di Rasoi — Punjabi Cuisine',regional:true,
+   note:'Up to 2 breads | Makki Di Roti pairs best with Sarson Da Saag | Rumali Roti with Paneer Bhaji',
+   curries:['Sarson Da Saag','Dal Makhani','Paneer Butter Masala','Chole Amritsari','Rajma Punjabi','Paneer Lababdar','Aloo Gobi Dhaba Style','Mah Di Dal','Kadhi Pakora Punjabi','Palak Paneer'],
+   starters:['Amritsari Kulcha Bites','Aloo Tikki Amritsari','Paneer Pakora','Makki Di Roti Bites','Dahi Bhalle Bites'],
+   chutneys:['Punjabi Lehsun Chutney','Dhaniya Pudina','Imli Ki Chutney','Aam Ka Achaar','White Butter'],
+   breads:['Makki Di Roti','Amritsari Kulcha','Tandoori Roti','Missi Roti','Lachha Paratha','Rumali Roti'],maxBreads:2,
+   dals:['Dal Makhani','Mah Di Dal','Chana Dal Punjabi','Moong Dal Tadka','Panchmel Dal'],
+   rices:['Jeera Rice','Punjabi Pulao','Steamed Basmati','Saffron Rice','Matar Pulao'],
+  },
+],
+dessert:[
+  {id:'mithai',label:'Narayanam Mithai Studio',items:[
+    {id:'mi1',n:'Halvas (per variety)',d:'Turkish Halva ⭐, Moong Dal, Gajar, Badam, Anjeer, Chocolate etc.',p:66,qty:true,max:5},
+    {id:'mi2',n:'Pistachio Mithais (per item)',d:'Pista Barfi, Katli, Roll, Ladoo, Sandesh',p:110,qty:true,max:5},
+    {id:'mi3',n:'Almond & Cashew Mithais (per item)',d:'Kaju Katli, Badam Barfi, Baked Badam Biscuit ⭐, Badam Kebab ⭐',p:66,qty:true,max:8},
+    {id:'mi4',n:'Traditional Mithais (per item)',d:'Gulab Jamun, Jalebi, Ghevar, Chandrakala, Balu Shahi etc.',p:44,qty:true,max:10},
+    {id:'mi5',n:'Rasmalai (per variety)',d:'Classic, Rose, Chocolate, Cappuccino, Eichlers, Thandai etc.',p:44,qty:true,max:6},
+    {id:'mi6',n:'Chenna Payas (per variety)',d:'Classic, Saffron, Mango, Truffle, Paan, Lavender etc.',p:44,qty:true,max:6},
+    {id:'mi7',n:'Sandesh (per variety)',d:'Classic, Nolen Gur, Rose, Truffle, Matcha, Caramel etc.',p:44,qty:true,max:6},
+    {id:'mi8',n:'Fusion Sweets (per item)',d:'Gulab Jamun Cheesecake, Jalebi Caviar, Kulfi Creme Brulee etc.',p:44,qty:true,max:5},
+  ]},
+  {id:'sigdessert',label:'Narayanam Magnum Signature Desserts | ₹77/guest per item',items:[
+    {id:'sd1',n:'Signature Desserts (per item)',d:'Baked Rasgulla, Baked Nolen Gur Cham Cham, Kanafeh, Pineapple Surprise, Mandarin Sandesh etc.',p:77,qty:true,max:13},
+  ]},
+  {id:'sweetfin',label:'The Sweet Finale',items:[
+    {id:'sf1',n:'Package 1 — Classic Indulgence',d:'Brownie, Mud Pie, Apple Pie, Tiramisu, Truffle Cake, Fruit Tart, Pastries',p:88},
+    {id:'sf2',n:'Package 2 — Premium Luxe',d:'Cheesecake, Souffle, Mousse, Creme Brulee, Panna Cotta',p:132},
+    {id:'sf3',n:'Individual Dessert (per item)',d:'Any item from either package',p:44,qty:true,max:5},
+  ]},
+  {id:'frozen',label:'The Frozen Theatre',items:[
+    {id:'ic1',n:'Narayanam Homemade Kulfis (standard)',d:'Kesar Pista + Falooda, Anjeer, Anjeer Chakunder, Gulab, Paan Gulkand',p:66},
+    {id:'ic2',n:'Mango / Orange Shell Kulfi',d:'Homemade kulfi served in real fruit shell',p:77},
+    {id:'ic3',n:'Natural Ice Cream Station (3 flavors)',d:'Alphonso Mango, Strawberry, Rose, Sitaphal, Kesar Pista etc.',p:138},
+    {id:'ic4',n:'Haagen Dazs Parlour (3 flavors)',d:'Belgian Chocolate, Tiramisu, Dark Cherry Truffle etc.',p:220},
+    {id:'ic5',n:'Cold Roll Ice Cream Station',d:'4 varieties live rolled',p:38500,flat:true},
+    {id:'ic6',n:'Make Your Own Sundae Counter',d:'Bases, toppings & sauces',p:22000,flat:true},
+    {id:'ic7',n:'Nitrogen Ice Cream Parlour',d:'4 varieties prepared live with liquid nitrogen',p:71500,flat:true},
+    {id:'ic8',n:'Waffle Counter (3 varieties)',d:'Classic Belgian, Chocolate & Fruit & Cream + full toppings bar',p:38500,flat:true},
+  ]},
+  {id:'livemithai',label:'Live Indian Mithai Station | ₹44/guest',items:[
+    {id:'lm1',n:'Live Mithai Station',d:'Nani Ki Jalebi + Kesaria Jalebi + Malpua with Rabri + Anguri Bundi — all live',p:44},
+  ]},
+  {id:'paan',label:'The Paan Parlour',note:'Select ONE counter only | Above 500 guests: +₹55/person',items:[
+    {id:'pa1',n:'Option 1 — Regular Paan Counter',d:'Classic meetha paan',p:11000,flat:true,radio:'paan'},
+    {id:'pa2',n:'Option 2 — Calcutta Style Paan',d:'Meetha patti, supari & chiran paan',p:27500,flat:true,radio:'paan'},
+    {id:'pa3',n:'Option 3 — Banaras Style Paan',d:'Elaborate madhya prati — dedicated Banarasi paan master',p:137500,flat:true,radio:'paan'},
+  ]},
+],
+};
+
+// ─── PRICE CALCULATIONS ───────────────────────────────────────
+function calcItem(item, sel) {
+  if (!sel || !sel.on) return 0;
+  const g = Math.max(G.guests, MIN_G), mult = G.out ? 2 : 1;
+  if (item.flat) return item.price * mult;
+  const q = sel.qty || 1;
+  return g * item.price * q * mult;
+}
+
+function calcMex() {
+  const mexSel = (MENU.global.find(s=>s.id==='mexican_sec')?.mexItems||[]).filter(i=>SEL[i.id]?.on);
+  const cnt = mexSel.length;
+  if (cnt === 0) return 0;
+  const g = Math.max(G.guests, MIN_G), mult = G.out ? 2 : 1;
+  return g * (110 + Math.max(0, cnt - 2) * 55) * mult;
+}
+
+function calcSpanish() {
+  if (SEL['sp0']?.on) return Math.max(G.guests,MIN_G) * 55 * (G.out?2:1);
+  if (SEL['sp_full']?.on) {
+    const spiSel = Object.keys(SEL).filter(k=>k.startsWith('spi')&&SEL[k]?.on);
+    if (spiSel.length === 0) return 0;
+    return Math.max(G.guests,MIN_G) * 138 * (G.out?2:1);
+  }
+  return 0;
+}
+
+function calcPizza() {
+  if (!SEL['pizza_base']?.on) return 0;
+  return Math.max(G.guests,MIN_G) * 138 * (G.out?2:1);
+}
+
+function calcRegional(pkg) {
+  if (!SEL['reg_'+pkg.id]?.on) return 0;
+  return Math.max(G.guests,MIN_G) * 330 * (G.out?2:1);
+}
+
+function calcTotal() {
+  let total = 0;
+  Object.keys(MENU).forEach(tabKey => {
+    MENU[tabKey].forEach(sec => {
+      if (sec.regional) {
+        total += calcRegional(sec);
+      } else if (sec.pkg) {
+        total += calcPizza();
+      } else if (sec.id === 'spanish_sec') {
+        total += calcSpanish();
+      } else if (sec.id === 'mexican_sec') {
+        total += calcMex();
+      } else {
+        (sec.items||[]).forEach(item => { total += calcItem(item, SEL[item.id]); });
+      }
+    });
+  });
+  return total;
+}
+
+function updateTotal() {
+  const t = calcTotal(), g = Math.max(G.guests, MIN_G);
+  document.getElementById('t_amt').textContent = fmt(t);
+  document.getElementById('t_pp').textContent = t > 0 ? fmt(Math.round(t/g)) + '/person' : '';
+}
+
+// ─── START ────────────────────────────────────────────────────
+function startApp() {
+  const name = document.getElementById('f_name').value.trim();
+  const mobile = document.getElementById('f_mobile').value.trim();
+  if (!name) { alert('Please enter your name'); return; }
+  if (!mobile) { alert('Please enter your mobile number'); return; }
+  G.name = name;
+  G.mobile = mobile;
+  G.date = document.getElementById('f_date').value;
+  G.guests = parseInt(document.getElementById('f_guests').value) || 500;
+  G.type = document.getElementById('f_type').value;
+  G.out = document.getElementById('f_loc').value === '1';
+  document.getElementById('s0').classList.remove('on');
+  document.getElementById('s1').classList.add('on');
+  document.getElementById('tabbar').style.display = 'flex';
+  document.getElementById('tbar').style.display = 'flex';
+  document.getElementById('pf').style.width = '40%';
+  renderTabs();
+  renderTab(0);
+}
+
+function renderTabs() {
+  const tb = document.getElementById('tabbar');
+  tb.innerHTML = TABS.map((t,i) => `<div class="tab ${i===0?'on':''}" onclick="renderTab(${i})">${t.label}</div>`).join('');
+}
+
+let activeTab2 = 0;
+function renderTab(idx) {
+  activeTab2 = idx;
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('on', i===idx));
+  const tabId = TABS[idx].id;
+  const sections = MENU[tabId] || [];
+  let html = `<div class="content"><div class="ttl">${TABS[idx].label}</div>`;
+  if (G.out) html += `<div class="note-box">Outstation pricing (2×) applied to all items</div>`;
+  sections.forEach(sec => {
+    if (sec.regional) html += renderRegional(sec);
+    else if (sec.pkg) html += renderPizzaSec(sec);
+    else if (sec.id === 'spanish_sec') html += renderSpanish(sec);
+    else if (sec.id === 'mexican_sec') html += renderMexican(sec);
+    else html += renderSection(sec);
+  });
+  html += '</div>';
+  document.getElementById('s1').innerHTML = html;
+  updateTotal();
+}
+
+// ─── RENDER SECTION ───────────────────────────────────────────
+function renderSection(sec) {
+  const hasAny = (sec.items||[]).some(i => SEL[i.id]?.on);
+  let h = `<div class="card ${hasAny?'open':''}" id="card_${sec.id}">
+    <div class="card-hd" onclick="toggleCard('card_${sec.id}')">
+      <h3>${sec.label}${hasAny?'<span class="chip">Selected</span>':''}</h3>
+      <span class="arr">▶</span>
+    </div>
+    <div class="card-bd">`;
+  if (sec.note) h += `<div class="note-box">${sec.note}</div>`;
+  (sec.items||[]).forEach(item => {
+    const sel = SEL[item.id] || {on:false,qty:0};
+    const pp = item.flat ? fmt(item.price)+' flat' : fmt(item.price)+'/person';
+    h += `<div class="row"><div class="ri"><div class="rn">${item.n}</div>${item.d?`<div class="rd">${item.d}</div>`:''}</div><span class="rp">${pp}</span>`;
+    if (item.radio) {
+      h += `<input type="radio" name="${item.radio}" ${sel.on?'checked':''} onchange="setRadio('${item.id}','${item.radio}')">`;
+    } else if (item.qty) {
+      const q = sel.qty || 0;
+      h += `<div class="qc"><button class="qb" onclick="chgQty('${item.id}',-1,${item.max||99})">−</button><span class="qv" id="qv_${item.id}">${q}</span><button class="qb" onclick="chgQty('${item.id}',1,${item.max||99})">+</button></div>`;
+    } else {
+      h += `<button class="tog ${sel.on?'on':''}" id="tog_${item.id}" onclick="togItem('${item.id}')"></button>`;
+    }
+    h += '</div>';
+  });
+  h += '</div></div>';
+  return h;
+}
+
+function renderRegional(pkg) {
+  const sel = SEL['reg_'+pkg.id] || {on:false};
+  const subs = SEL['rsub_'+pkg.id] || {starter:'',chutney:'',curries:[],bread:[],dal:'',rice:''};
+  const maxB = pkg.maxBreads || 1;
+  let h = `<div class="pkg-card">
+    <div class="pkg-hd ${sel.on?'open':''}" id="reghd_${pkg.id}">
+      <h3>${pkg.label}</h3>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;color:#C9A84C;font-family:sans-serif;font-weight:bold">₹330/guest</span>
+        <button class="tog ${sel.on?'on':''}" id="tog_reg_${pkg.id}" onclick="togRegional('${pkg.id}')"></button>
+      </div>
+    </div>`;
+  if (sel.on) {
+    h += `<div class="pkg-body">`;
+    if (pkg.note) h += `<div class="note-box" style="margin-bottom:12px">${pkg.note}</div>`;
+    // Starter
+    h += `<div class="sub-section"><div class="sub-label"><span>Bite Starter <span class="req-badge">Choose 1</span></span><span class="sel-count">${subs.starter?'✓ 1/1':'0/1'}</span></div>`;
+    pkg.starters.forEach(s => {
+      h += `<div class="qi-row"><div class="qi-name">${s}</div><input type="radio" name="rs_${pkg.id}" ${subs.starter===s?'checked':''} onchange="setRegSub('${pkg.id}','starter','${s}')"></div>`;
+    });
+    h += '</div>';
+    // Chutney
+    h += `<div class="sub-section"><div class="sub-label"><span>Signature Chutney <span class="req-badge">Choose 1</span></span><span class="sel-count">${subs.chutney?'✓ 1/1':'0/1'}</span></div>`;
+    pkg.chutneys.forEach(c => {
+      h += `<div class="qi-row"><div class="qi-name">${c}</div><input type="radio" name="rc_${pkg.id}" ${subs.chutney===c?'checked':''} onchange="setRegSub('${pkg.id}','chutney','${c}')"></div>`;
+    });
+    h += '</div>';
+    // Curries
+    h += `<div class="sub-section"><div class="sub-label"><span>Three Curries <span class="req-badge">Choose exactly 3</span></span><span class="sel-count">${subs.curries.length}/3</span></div>`;
+    pkg.curries.forEach(c => {
+      const chk = subs.curries.includes(c);
+      h += `<div class="qi-row"><div class="qi-name">${c}</div><input type="checkbox" ${chk?'checked':''} onchange="toggleRegCurry('${pkg.id}','${c.replace(/'/g,"\\'")}',this.checked)"></div>`;
+    });
+    h += '</div>';
+    // Bread
+    h += `<div class="sub-section"><div class="sub-label"><span>Bread <span class="req-badge">Choose ${maxB}</span></span><span class="sel-count">${subs.bread.length}/${maxB}</span></div>`;
+    pkg.breads.forEach(b => {
+      const chk = subs.bread.includes(b);
+      if (maxB === 1) {
+        h += `<div class="qi-row"><div class="qi-name">${b}</div><input type="radio" name="rb_${pkg.id}" ${chk?'checked':''} onchange="setRegSub('${pkg.id}','bread_radio','${b}')"></div>`;
+      } else {
+        h += `<div class="qi-row"><div class="qi-name">${b}</div><input type="checkbox" ${chk?'checked':''} onchange="toggleRegBread('${pkg.id}','${b}',this.checked,${maxB})"></div>`;
+      }
+    });
+    h += '</div>';
+    // Dal
+    h += `<div class="sub-section"><div class="sub-label"><span>Dal <span class="req-badge">Choose 1</span></span><span class="sel-count">${subs.dal?'✓ 1/1':'0/1'}</span></div>`;
+    pkg.dals.forEach(d => {
+      h += `<div class="qi-row"><div class="qi-name">${d}</div><input type="radio" name="rd_${pkg.id}" ${subs.dal===d?'checked':''} onchange="setRegSub('${pkg.id}','dal','${d}')"></div>`;
+    });
+    h += '</div>';
+    // Rice
+    h += `<div class="sub-section"><div class="sub-label"><span>Rice <span class="req-badge">Choose 1</span></span><span class="sel-count">${subs.rice?'✓ 1/1':'0/1'}</span></div>`;
+    pkg.rices.forEach(r => {
+      h += `<div class="qi-row"><div class="qi-name">${r}</div><input type="radio" name="rr_${pkg.id}" ${subs.rice===r?'checked':''} onchange="setRegSub('${pkg.id}','rice','${r}')"></div>`;
+    });
+    h += '</div></div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function renderPizzaSec(sec) {
+  const sel = SEL['pizza_base'] || {on:false};
+  const pzSel = sec.pkg.items.filter(p => SEL[p.id]?.on);
+  let h = `<div class="pkg-card">
+    <div class="pkg-hd ${sel.on?'open':''}">
+      <h3>Station 5 — Pizzeria | ₹138/guest</h3>
+      <button class="tog ${sel.on?'on':''}" id="tog_pizza_base" onclick="togPizzaBase()"></button>
+    </div>`;
+  if (sel.on) {
+    h += `<div class="pkg-body"><div class="note-box">Select any 4 pizza varieties from the 20 options below</div>
+      <div class="sub-label"><span>Select 4 varieties <span class="req-badge">Exactly 4</span></span><span class="sel-count">${pzSel.length}/4</span></div>`;
+    sec.pkg.items.forEach(p => {
+      const chk = SEL[p.id]?.on;
+      h += `<div class="qi-row"><div class="qi-name">${p.n}</div><input type="checkbox" ${chk?'checked':''} onchange="togPizza('${p.id}',this.checked)"></div>`;
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function renderSpanish(sec) {
+  const sp0 = SEL['sp0']?.on, spFull = SEL['sp_full']?.on;
+  const spiSel = (sec.spanishItems||[]).filter(i => SEL[i.id]?.on);
+  let h = `<div class="card open"><div class="card-hd" onclick="toggleCard('card_spanish')"><h3>Station 6 — Spanish Tapas Station</h3><span class="arr">▶</span></div><div class="card-bd">`;
+  h += `<div class="row"><div class="ri"><div class="rn">Patatas Bravas Only</div><div class="rd">Crispy potatoes with smoky bravas sauce & aioli</div></div><span class="rp">${fmt(55)}/person</span><button class="tog ${sp0?'on':''}" onclick="togSp0()"></button></div>`;
+  h += `<div class="row"><div class="ri"><div class="rn">Full Tapas Counter — Any 4 dishes</div><div class="rd">Select 4 dishes from the list below</div></div><span class="rp">${fmt(138)}/person</span><button class="tog ${spFull?'on':''}" onclick="togSpFull()"></button></div>`;
+  if (spFull) {
+    h += `<div style="margin-top:10px"><div class="sub-label"><span>Select 4 tapas dishes <span class="req-badge">Exactly 4</span></span><span class="sel-count">${spiSel.length}/4</span></div>`;
+    (sec.spanishItems||[]).forEach(si => {
+      h += `<div class="qi-row"><div class="qi-name">${si.n}</div><input type="checkbox" ${SEL[si.id]?.on?'checked':''} onchange="togSpi('${si.id}',this.checked)"></div>`;
+    });
+    h += '</div>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+function renderMexican(sec) {
+  const mexSel = (sec.mexItems||[]).filter(i => SEL[i.id]?.on);
+  const cnt = mexSel.length;
+  const pp = cnt === 0 ? 0 : 110 + Math.max(0, cnt-2)*55;
+  let h = `<div class="card open"><div class="card-hd" onclick="toggleCard('card_mex')"><h3>Station 7 — Mexican Fiesta${cnt>0?`<span class="chip">${cnt} dishes</span>`:''}</h3><span class="arr">▶</span></div><div class="card-bd">`;
+  h += `<div class="note-box">2 dishes = ₹110/guest | Each extra dish = +₹55/guest${cnt>0?' | Current: ₹'+pp+'/guest':''}</div>`;
+  (sec.mexItems||[]).forEach(item => {
+    h += `<div class="row"><div class="ri"><div class="rn">${item.n}</div><div class="rd">${item.d}</div></div><button class="tog ${SEL[item.id]?.on?'on':''}" id="tog_${item.id}" onclick="togMex('${item.id}')"></button></div>`;
+  });
+  h += '</div></div>';
+  return h;
+}
+
+// ─── EVENT HANDLERS ───────────────────────────────────────────
+function toggleCard(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+
+function togItem(id) {
+  if (!SEL[id]) SEL[id] = {on:false,qty:1};
+  SEL[id].on = !SEL[id].on;
+  const tog = document.getElementById('tog_'+id);
+  if (tog) tog.classList.toggle('on', SEL[id].on);
+  updateTotal();
+  renderTab(activeTab2);
+}
+
+function chgQty(id, delta, max) {
+  if (!SEL[id]) SEL[id] = {on:false,qty:0};
+  let q = (SEL[id].qty||0) + delta;
+  if (q < 0) q = 0; if (q > max) q = max;
+  SEL[id].qty = q; SEL[id].on = q > 0;
+  const el = document.getElementById('qv_'+id);
+  if (el) el.textContent = q;
+  updateTotal();
+}
+
+function setRadio(id, group) {
+  Object.keys(SEL).forEach(k => {
+    const allItems = Object.values(MENU).flat().flatMap(s=>s.items||[]);
+    const item = allItems.find(i=>i.id===k);
+    if (item && item.radio === group && k !== id) SEL[k] = {on:false};
+  });
+  SEL[id] = {on:true,qty:1};
+  updateTotal();
+}
+
+function togRegional(id) {
+  if (!SEL['reg_'+id]) SEL['reg_'+id] = {on:false};
+  SEL['reg_'+id].on = !SEL['reg_'+id].on;
+  if (!SEL['rsub_'+id]) SEL['rsub_'+id] = {starter:'',chutney:'',curries:[],bread:[],dal:'',rice:''};
+  updateTotal();
+  renderTab(activeTab2);
+}
+
+function setRegSub(pkgId, field, val) {
+  if (!SEL['rsub_'+pkgId]) SEL['rsub_'+pkgId] = {starter:'',chutney:'',curries:[],bread:[],dal:'',rice:''};
+  if (field === 'bread_radio') SEL['rsub_'+pkgId].bread = [val];
+  else SEL['rsub_'+pkgId][field] = val;
+}
+
+function toggleRegCurry(pkgId, curry, chk) {
+  if (!SEL['rsub_'+pkgId]) SEL['rsub_'+pkgId] = {starter:'',chutney:'',curries:[],bread:[],dal:'',rice:''};
+  const arr = SEL['rsub_'+pkgId].curries;
+  if (chk) {
+    if (arr.length < 3) arr.push(curry);
+    else { alert('You can choose only 3 curries'); renderTab(activeTab2); }
+  } else {
+    const i = arr.indexOf(curry); if (i > -1) arr.splice(i, 1);
+  }
+}
+
+function toggleRegBread(pkgId, bread, chk, max) {
+  if (!SEL['rsub_'+pkgId]) SEL['rsub_'+pkgId] = {starter:'',chutney:'',curries:[],bread:[],dal:'',rice:''};
+  const arr = SEL['rsub_'+pkgId].bread;
+  if (chk) {
+    if (arr.length < max) arr.push(bread);
+    else { alert('Maximum '+max+' bread(s) allowed'); renderTab(activeTab2); }
+  } else {
+    const i = arr.indexOf(bread); if (i > -1) arr.splice(i, 1);
+  }
+}
+
+function togPizzaBase() {
+  if (!SEL['pizza_base']) SEL['pizza_base'] = {on:false};
+  SEL['pizza_base'].on = !SEL['pizza_base'].on;
+  updateTotal();
+  renderTab(activeTab2);
+}
+
+function togPizza(id, chk) {
+  const pzSec = MENU.global.find(s=>s.pkg);
+  const pzSel = (pzSec?.pkg?.items||[]).filter(p => SEL[p.id]?.on);
+  if (chk && pzSel.length >= 4) { alert('Select only 4 pizza varieties'); renderTab(activeTab2); return; }
+  SEL[id] = {on:chk,qty:1};
+  updateTotal();
+}
+
+function togSp0() {
+  SEL['sp0'] = {on:!SEL['sp0']?.on};
+  if (SEL['sp0'].on) SEL['sp_full'] = {on:false};
+  updateTotal(); renderTab(activeTab2);
+}
+function togSpFull() {
+  SEL['sp_full'] = {on:!SEL['sp_full']?.on};
+  if (SEL['sp_full'].on) SEL['sp0'] = {on:false};
+  updateTotal(); renderTab(activeTab2);
+}
+function togSpi(id, chk) {
+  const spiSel = Object.keys(SEL).filter(k=>k.startsWith('spi')&&SEL[k]?.on);
+  if (chk && spiSel.length >= 4) { alert('Select only 4 tapas dishes'); renderTab(activeTab2); return; }
+  SEL[id] = {on:chk,qty:1};
+  updateTotal();
+}
+function togMex(id) {
+  if (!SEL[id]) SEL[id] = {on:false};
+  SEL[id].on = !SEL[id].on;
+  updateTotal(); renderTab(activeTab2);
+}
+
+// ─── QUOTE ────────────────────────────────────────────────────
+function showQuote() {
+  document.getElementById('s1').classList.remove('on');
+  document.getElementById('s2').classList.add('on');
+  document.getElementById('tbar').style.display = 'none';
+  document.getElementById('tabbar').style.display = 'none';
+  document.getElementById('pf').style.width = '75%';
+
+  const g = Math.max(G.guests, MIN_G);
+  let lines = [];
+
+  Object.keys(MENU).forEach(tabKey => {
+    const tabLabel = TABS.find(t=>t.id===tabKey)?.label || tabKey;
+    MENU[tabKey].forEach(sec => {
+      if (sec.regional) {
+        const amt = calcRegional(sec);
+        if (amt > 0) {
+          const subs = SEL['rsub_'+sec.id] || {};
+          lines.push({cat:tabLabel, name:sec.label.split('—')[0].trim(),
+            detail:`Starter: ${subs.starter||'—'} | Chutney: ${subs.chutney||'—'} | Curries: ${(subs.curries||[]).join(', ')||'—'} | Bread: ${(subs.bread||[]).join(', ')||'—'} | Dal: ${subs.dal||'—'} | Rice: ${subs.rice||'—'}`,
+            amt});
+        }
+      } else if (sec.pkg) {
+        const amt = calcPizza();
+        if (amt > 0) {
+          const pzSel = (sec.pkg?.items||[]).filter(p=>SEL[p.id]?.on).map(p=>p.n);
+          lines.push({cat:tabLabel, name:'Pizzeria Station', detail:'Varieties: '+pzSel.join(', '), amt});
+        }
+      } else if (sec.id === 'spanish_sec') {
+        const amt = calcSpanish();
+        if (amt > 0) {
+          const spiSel = (sec.spanishItems||[]).filter(i=>SEL[i.id]?.on).map(i=>i.n);
+          lines.push({cat:tabLabel, name:'Spanish Tapas'+(SEL['sp_full']?.on?' — Full Counter':' — Patatas Bravas'), detail:spiSel.join(', '), amt});
+        }
+      } else if (sec.id === 'mexican_sec') {
+        const amt = calcMex();
+        if (amt > 0) {
+          const mexSel = (sec.mexItems||[]).filter(i=>SEL[i.id]?.on).map(i=>i.n);
+          lines.push({cat:tabLabel, name:'Mexican Fiesta', detail:mexSel.join(', '), amt});
+        }
+      } else {
+        (sec.items||[]).forEach(item => {
+          const amt = calcItem(item, SEL[item.id]);
+          if (amt > 0) {
+            const q = SEL[item.id]?.qty || 1;
+            lines.push({cat:tabLabel, name:item.n+(q>1?' ×'+q:''), detail:'', amt});
+          }
+        });
+      }
+    });
+  });
+
+  if (lines.length === 0) {
+    document.getElementById('s2').innerHTML = `<div class="content"><div class="ttl">No items selected</div><div class="sub">Please go back and select items from the menu</div><button class="btn2" onclick="goBack()" style="margin-top:16px">← Back to Menu</button></div>`;
+    return;
+  }
+
+  const grouped = {};
+  lines.forEach(l => { if(!grouped[l.cat]) grouped[l.cat]=[]; grouped[l.cat].push(l); });
+
+  let html = `<div class="content">
+    <div class="ttl">Your Quotation</div>
+    <div class="sub">${G.name} · ${G.type} · ${G.guests} guests${G.out?' · Outstation':''}</div>
+    <div class="gold-line"></div>`;
+
+  Object.keys(grouped).forEach(cat => {
+    const items = grouped[cat];
+    const catTotal = items.reduce((a,b)=>a+b.amt,0);
+    html += `<div class="qs-section"><div class="qs-label"><span>${cat}</span><span>${fmt(catTotal)}</span></div>`;
+    items.forEach(l => {
+      html += `<div class="qi2"><div><div class="qi2n">${l.name}</div>${l.detail?`<div class="qi2d">${l.detail}</div>`:''}</div><span class="qi2a">${fmt(l.amt)}</span></div>`;
+    });
+    html += '</div>';
+  });
+
+  const total = calcTotal(), gst = Math.round(total * 0.05);
+  html += `<div class="gold-line"></div>
+    <div class="gtot"><div><div class="gtl">Total (excl. GST)</div><div class="gtp">${fmt(Math.round(total/g))}/person</div></div><div class="gt-a">${fmt(total)}</div></div>
+    <div class="gst-row"><span style="font-size:13px;color:#555;font-family:sans-serif">GST @ 5%</span><span style="font-size:13px;font-family:sans-serif;font-weight:bold">${fmt(gst)}</span></div>
+    <div class="gtot" style="margin-top:6px;background:#3a0710"><div><div class="gtl">Grand Total (incl. GST)</div><div class="gtp">${fmt(Math.round((total+gst)/g))}/person</div></div><div class="gt-a">${fmt(total+gst)}</div></div>
+    <div style="font-size:11px;color:#888;font-family:sans-serif;text-align:center;margin-top:10px;line-height:1.6">All prices subject to minimum 500 guests billing<br>Items subject to seasonal availability<br>Terms & conditions apply</div>
+    <div class="gold-line"></div>
+    <p style="font-size:13px;color:#333;font-family:sans-serif;text-align:center;margin-bottom:12px;line-height:1.6">Happy with this? Send us your enquiry and our team will get back to you within 2 hours.</p>
+    <button class="btn1" onclick="doSubmit()">Submit Enquiry to Narayanam</button>
+    <button class="wabtn" onclick="waShare(${total},${gst})">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Share Quote on WhatsApp
+    </button>
+    <button class="btn2" onclick="goBack()">← Edit My Menu</button>
+  </div>`;
+
+  document.getElementById('s2').innerHTML = html;
+}
+
+function goBack() {
+  document.getElementById('s2').classList.remove('on');
+  document.getElementById('s1').classList.add('on');
+  document.getElementById('tbar').style.display = 'flex';
+  document.getElementById('tabbar').style.display = 'flex';
+  document.getElementById('pf').style.width = '40%';
+  renderTab(activeTab2);
+}
+
+function doSubmit() {
+  const total = calcTotal(), gst = Math.round(total*0.05), g = Math.max(G.guests,MIN_G);
+  const ref = 'NRM-' + Date.now().toString(36).toUpperCase();
+  document.getElementById('s2').classList.remove('on');
+  document.getElementById('s3').classList.add('on');
+  document.getElementById('pf').style.width = '100%';
+  document.getElementById('refno').textContent = ref;
+  // Auto WhatsApp to business
+  const txt = buildWAText(total, gst, ref);
+  setTimeout(() => { window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(txt), '_blank'); }, 800);
+}
+
+function buildWAText(total, gst, ref) {
+  const g = Math.max(G.guests,MIN_G);
+  let txt = `🙏 *New Menu Enquiry — Narayanam*\n\n`;
+  txt += `*Ref:* ${ref||'NRM-NEW'}\n`;
+  txt += `*Name:* ${G.name}\n`;
+  txt += `*Mobile:* ${G.mobile}\n`;
+  txt += `*Event:* ${G.type}\n`;
+  txt += `*Date:* ${G.date||'TBD'}\n`;
+  txt += `*Guests:* ${G.guests}${G.out?' (Outstation)':''}\n\n`;
+  txt += `*Quote Summary:*\n`;
+  txt += `Total (excl. GST): ${fmt(total)}\n`;
+  txt += `GST @ 5%: ${fmt(gst)}\n`;
+  txt += `*Grand Total: ${fmt(total+gst)}*\n`;
+  txt += `Per person: ${fmt(Math.round((total+gst)/g))}\n\n`;
+  txt += `Please contact me to confirm the menu and discuss payment terms.`;
+  return txt;
+}
+
+function waShare(total, gst) {
+  const txt = buildWAText(total, gst, null);
+  window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(txt), '_blank');
+}
+
+function waContact() {
+  window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Hello Narayanam, I submitted a menu enquiry. Please contact me.'), '_blank');
+}
+
+function startOver() {
+  Object.keys(SEL).forEach(k => delete SEL[k]);
+  ['s1','s2','s3'].forEach(s => document.getElementById(s).classList.remove('on'));
+  document.getElementById('s0').classList.add('on');
+  document.getElementById('tabbar').style.display = 'none';
+  document.getElementById('tbar').style.display = 'none';
+  document.getElementById('pf').style.width = '12%';
+}
+</script>
+</body>
+</html>
